@@ -95,7 +95,7 @@ const DADOS = {
     { nome: 'Pets', pagina: 'pets.html',
       descricao: 'Petiscos, brinquedos, higiene e acessórios testados com o meu próprio pet, com reação de verdade.',
       videos: [
-      { titulo: '', formato: '', video: 'midia/nichos/pets/1.mp4' },
+      { titulo: 'Furminator', formato: 'ADS', video: 'midia/nichos/pets/1.mp4' },
       { titulo: '', formato: '', video: 'midia/nichos/pets/2.mp4' },
       { titulo: '', formato: '', video: 'midia/nichos/pets/3.mp4' }
     ]}
