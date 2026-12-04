@@ -170,6 +170,33 @@ section{scroll-margin-top:72px}
 .nh-outros .abas{margin-bottom:0}
 a.aba{text-decoration:none}
 
+/* ---------- fotos de produto ---------- */
+.fotos-chamada{display:flex;align-items:center;gap:24px;margin-top:56px;padding:26px 28px;background:var(--creme2);border:2px solid var(--pt);border-radius:20px;box-shadow:8px 8px 0 var(--pt)}
+.fc-ic{flex:none;width:64px;height:64px;border-radius:50%;background:var(--am);border:2px solid var(--pt);display:grid;place-items:center}
+.fc-ic svg{width:30px;height:30px;fill:none;stroke:var(--pt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fc-txt{flex:1;min-width:0}
+.fc-txt h3{font:600 clamp(22px,2.4vw,28px)/1.15 var(--se);margin-top:6px}
+.fc-txt p:not(.kicker){font-size:15px;color:#2B2822;margin-top:6px;max-width:52ch}
+.fotos-nome span{display:block}
+.fotos-faz{margin-top:0}
+.entrega{margin-top:56px;padding-top:36px;border-top:1px solid rgba(246,238,220,.25)}
+.entrega .kicker{color:var(--am)}
+.entrega ul{list-style:none;display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:16px}
+.entrega li{display:flex;align-items:center;gap:10px;padding:10px 16px;border:2px solid var(--creme);border-radius:999px;font:700 14px/1.3 var(--tx);color:var(--creme2)}
+.entrega .est{color:var(--am)}
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px;max-width:960px}
+.gfoto{min-width:0}
+.gbox{display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;border:3px solid var(--pt);background:var(--creme2);transition:transform .2s, box-shadow .2s}
+.gbox .foto{aspect-ratio:4/5}
+.gbox:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--vm)}
+.gbox:has(.lacuna){cursor:default}
+.gbox:has(.lacuna):hover{transform:none;box-shadow:none}
+.gfoto figcaption{margin-top:10px;font:800 13px/1.35 var(--tx);text-transform:uppercase;letter-spacing:.06em}
+.lupa{position:fixed;inset:0;z-index:100;background:rgba(21,21,21,.9);display:flex;align-items:center;justify-content:center;padding:24px}
+.lupa[hidden]{display:none}
+.lupa-box{position:relative;max-width:min(92vw,900px)}
+.lupa-box img{max-height:84vh;width:auto;max-width:100%;margin:0 auto;border-radius:16px;border:3px solid var(--am);background:var(--creme2)}
+
 /* ---------- 5. o que as marcas falam ---------- */
 .elog{position:relative;overflow:hidden;background:var(--vm);color:#fff;padding:100px 0 90px;border-top:2px solid var(--pt);border-bottom:2px solid var(--pt)}
 .elog .kicker{color:var(--pt)}
@@ -279,6 +306,10 @@ a.aba{text-decoration:none}
   .nh::after{width:220px;height:220px;right:-90px;top:-90px}
   .nh-videos{padding-top:56px}
   .nh-outros .abas{flex-wrap:wrap;margin-left:0;margin-right:0;padding:0}
+  .fotos-chamada{flex-direction:column;align-items:flex-start;padding:22px 20px;box-shadow:5px 5px 0 var(--pt)}
+  .fotos-chamada .btn{width:100%}
+  .galeria{grid-template-columns:1fr 1fr;gap:14px}
+  .entrega li{font-size:13px}
   .nums{grid-template-columns:1fr;gap:22px}
   .campos{grid-template-columns:1fr}
   .form{padding:20px;box-shadow:5px 5px 0 var(--pt)}

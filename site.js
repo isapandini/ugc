@@ -7,7 +7,9 @@
 
 /* Página de nicho? (o <body> dela tem data-nicho="beleza", por exemplo) */
 const PAG_NICHO = (document.body && document.body.dataset.nicho) || '';
-const BASE = PAG_NICHO ? 'index.html' : '';
+/* Página especial? (fotos.html tem data-pagina="fotos") */
+const PAG = (document.body && document.body.dataset.pagina) || '';
+const BASE = (PAG_NICHO || PAG) ? 'index.html' : '';
 
 const reduz =window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -21,7 +23,10 @@ const IC = {
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg>',
   alvo:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11.5"/><circle cx="24" cy="24" r="4"/><path d="M24 24l15-15M33 8.5l6.5.5.5 6.5"/></svg>',
   roteiro:'<svg viewBox="0 0 48 48"><path d="M11 5h19l8 8v30H11z"/><path d="M30 5v8h8M17 21h15M17 28h15M17 35h9"/><path d="M33 31l6 6-3 3-6-6z"/></svg>',
-  edicao:'<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 18v12l9-6z"/><path d="M4 16c2 2 2 14 0 16M44 16c-2 2-2 14 0 16"/></svg>'
+  edicao:'<svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 18v12l9-6z"/><path d="M4 16c2 2 2 14 0 16M44 16c-2 2-2 14 0 16"/></svg>',
+  uso:'<svg viewBox="0 0 48 48"><rect x="17" y="5" width="15" height="21" rx="3"/><path d="M21 11h7"/><path d="M6 30c5-3 10-3 14 0l5 4h8a3 3 0 0 1 0 6H19"/><path d="M33 34l7-5a3 3 0 0 1 4 4l-9 8H14l-8-4"/></svg>',
+  fundo:'<svg viewBox="0 0 48 48"><rect x="5" y="6" width="38" height="36" rx="4"/><path d="M5 33h38"/><rect x="18" y="14" width="12" height="19" rx="2"/><path d="M21 14v-3h6v3"/></svg>',
+  detalhe:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/><path d="M13.5 19a7 7 0 0 1 6-6"/></svg>'
 };
 
 /* ---------- idiomas: textos fixos da página em português e inglês ---------- */
@@ -44,7 +49,12 @@ const T = {
     ctaTit:'Bora fazer um vídeo que ', ctaMao:'vende?', rodape:'UGC creator · aluno da Rafa Chagas', assistir:'Assistir com som',
     verPagina:'Ver página de ', nichoK:'Portfólio de nicho', queroNicho:'Quero um vídeo de ', voltar:'Ver portfólio completo',
     nichoVideosTit:'Vídeos de ', outrosK:'Outros nichos', outrosTit:'Veja também', descFalta:'1 ou 2 frases sobre o que você grava nesse nicho',
-    nichoNaoAchado:'Nicho não encontrado em DADOS.nichos:'
+    nichoNaoAchado:'Nicho não encontrado em DADOS.nichos:',
+    fotos:'Fotos', fotosK:'Fotos de produto', fotosNome:'Fotos de produto', fotosSelo:'Fotos ✸ produto ✸ luz natural ✸ ',
+    fotosCta:'Quero fotos do meu produto', fotosOque:'O que eu ', fotosOqueMao:'fotografo', fotosEntrega:'O que a marca recebe',
+    galeriaK:'Portfólio de fotos', galeriaTit:'Fotos que eu ', galeriaMao:'já fiz', fotoFalta:'Foto de produto',
+    fotosChamadaTit:'Também faço fotos do seu produto', fotosChamadaP:'Fotos com luz natural e cara de vida real, prontas pro site, pro anúncio e pro feed.', verFotos:'Ver fotos de produto',
+    fechar2:'Fechar foto'
   },
   en: {
     secoes:'Sections', sobre:'About me', destaques:'Highlights', nichos:'Niches', marcasTit:'What brands say', contato:'Contact',
@@ -63,7 +73,12 @@ const T = {
     ctaTit:'Let’s make a video that ', ctaMao:'sells?', rodape:'UGC creator · Rafa Chagas student', assistir:'Watch with sound',
     verPagina:'See the page for ', nichoK:'Niche portfolio', queroNicho:'I want a video for ', voltar:'See full portfolio',
     nichoVideosTit:'Videos: ', outrosK:'Other niches', outrosTit:'See also', descFalta:'1 or 2 sentences about what you film in this niche',
-    nichoNaoAchado:'Niche not found in DADOS.nichos:'
+    nichoNaoAchado:'Niche not found in DADOS.nichos:',
+    fotos:'Photos', fotosK:'Product photos', fotosNome:'Product photos', fotosSelo:'Photos ✸ product ✸ natural light ✸ ',
+    fotosCta:'I want photos of my product', fotosOque:'What I ', fotosOqueMao:'shoot', fotosEntrega:'What your brand gets',
+    galeriaK:'Photo portfolio', galeriaTit:'Photos I’ve ', galeriaMao:'taken', fotoFalta:'Product photo',
+    fotosChamadaTit:'I also shoot photos of your product', fotosChamadaP:'Natural-light photos that look like real life, ready for your site, your ads and your feed.', verFotos:'See product photos',
+    fechar2:'Close photo'
   }
 };
 function t(k){ const v = T[LANG] && T[LANG][k]; return v != null ? v : T.pt[k]; }
@@ -197,7 +212,7 @@ function sublinhado(){ return '<svg class="risco" viewBox="0 0 120 14" preserveA
 
 /* ---------- partes da página ---------- */
 function montarMenu(){
-  const links = [[BASE + '#sobre', t('sobre')],[BASE + '#destaques', t('destaques')],[BASE + '#nichos', t('nichos')],[BASE + '#marcas', t('marcasTit')],['#contato', t('contato')]];
+  const links = [[BASE + '#sobre', t('sobre')],[BASE + '#destaques', t('destaques')],[BASE + '#nichos', t('nichos')],[PAG === 'fotos' ? '#galeria' : 'fotos.html', t('fotos')],[BASE + '#marcas', t('marcasTit')],['#contato', t('contato')]];
   document.getElementById('topo').innerHTML =
     '<div class="wrap topo-in">' +
       '<a class="logo" href="' + (BASE || '#capa') + '">' + esc(DADOS.nome) + ' <span class="est" aria-hidden="true">✸</span></a>' +
@@ -330,6 +345,12 @@ function montarNichos(){
           '<div class="grade">' + cards + vazios + '</div>' +
           '<a class="btn btn-pt ver-nicho" href="' + esc(paginaNicho(n)) + '">' + t('verPagina') + esc(nomeNicho(i)) + seta() + '</a></div>';
       }).join('') +
+      (DADOS.fotosProduto ?
+      '<div class="fotos-chamada">' +
+        '<span class="fc-ic" aria-hidden="true">' + IC.foto + '</span>' +
+        '<div class="fc-txt"><p class="kicker">' + t('fotosK') + '</p><h3>' + t('fotosChamadaTit') + '</h3><p>' + t('fotosChamadaP') + '</p></div>' +
+        '<a class="btn btn-am" href="fotos.html">' + t('verFotos') + seta() + '</a>' +
+      '</div>' : '') +
     '</div>';
   document.querySelectorAll('#nichos .painel').forEach(conferirMinimo);
 
@@ -589,10 +610,96 @@ function montarNichoPagina(){
     '</div>';
 }
 
+/* ---------- página de fotos de produto (fotos.html) ---------- */
+function montarFotosPagina(){
+  const F = DADOS.fotosProduto || {};
+  const tr = traducao(), FE = (tr && tr.fotosProduto) || {};
+  const desc = FE.descricao || F.descricao || '';
+  const tipos = (F.tipos || []).map((x, i) => Object.assign({}, x, (FE.tipos || [])[i] || {}));
+  const entrega = (FE.entrega && FE.entrega.length) ? FE.entrega : (F.entrega || []);
+  const fotos = F.fotos || [];
+  document.title = t('fotosNome') + ' · ' + DADOS.nome + ' · UGC';
+
+  document.getElementById('fotos-capa').innerHTML =
+    '<div class="wrap nh-grid">' +
+      '<div>' +
+        '<p class="kicker">UGC creator</p>' +
+        '<div class="nome-wrap"><h1 class="nome nh-nome fotos-nome">' + t('fotosNome').split(' ').map(p => '<span>' + esc(p) + '</span>').join('') + '</h1>' +
+          '<div class="selo" aria-hidden="true">' + selo(t('fotosSelo'), '#F2B416', '#151515', '#E5482A') + '</div></div>' +
+        '<svg class="pincelada" viewBox="0 0 420 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 70 6, 170 3, 260 9 C 320 12, 380 7, 414 13 C 409 20, 404 24, 411 30 C 330 28, 240 35, 150 32 C 90 31, 40 37, 8 34 C 14 29, 1 25, 6 20 Z"/></svg>' +
+        '<p class="frase nh-desc">' + (desc ? esc(desc) : lacMini('1 ou 2 frases sobre as fotos que você faz')) + '</p>' +
+        '<p class="linha nh-quem">' + t('linha') + '<strong>' + esc(d('nichosResumo') || '') + '</strong> · ' + esc(DADOS.nome) + '</p>' +
+        '<div class="btns" style="margin-top:28px"><a class="btn btn-am" href="#contato">' + t('fotosCta') + seta() + '</a>' +
+          '<a class="btn btn-ct" href="index.html">' + t('voltar') + seta() + '</a></div>' +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('fotos-tipos').innerHTML =
+    '<div class="faz fotos-faz"><div class="wrap">' +
+      '<h2 class="tit">' + t('fotosOque') + '<span class="mao">' + t('fotosOqueMao') + sublinhado() + '</span></h2>' +
+      '<div class="dif">' + tipos.map(x => '<div>' + (IC[x.icone] || IC.detalhe) + '<h3>' + esc(x.titulo) + '</h3><p>' + esc(x.texto) + '</p></div>').join('') + '</div>' +
+      (entrega.length ? '<div class="entrega"><p class="kicker">' + t('fotosEntrega') + '</p><ul>' + entrega.map(e => '<li><span class="est" aria-hidden="true">✸</span>' + esc(e) + '</li>').join('') + '</ul></div>' : '') +
+    '</div></div>';
+
+  const vazias = fotos.length ? [] : [1,2,3,4,5,6].map(n => ({ arquivo:'', legenda:'', n }));
+  document.getElementById('galeria').innerHTML =
+    '<div class="wrap">' +
+      '<p class="kicker">' + t('galeriaK') + '</p>' +
+      '<h2 class="tit">' + t('galeriaTit') + '<span class="mao">' + t('galeriaMao') + sublinhado() + '</span></h2>' +
+      '<div class="galeria">' + fotos.concat(vazias).map((f, i) => {
+        const arq = f.arquivo || ('midia/fotos/' + (i + 1) + '.jpg');
+        const leg = String(f.legenda || '').trim();
+        return '<figure class="gfoto">' +
+          '<button type="button" class="gbox" data-titulo="' + esc(leg) + '" aria-label="' + esc(leg || t('fotoFalta')) + '">' +
+            foto(f.arquivo, leg || (t('fotoFalta') + ' ' + (i + 1)), t('fotoFalta') + ' ' + (i + 1), arq) +
+          '</button>' +
+          (leg ? '<figcaption>' + esc(leg) + '</figcaption>' : '') +
+        '</figure>';
+      }).join('') + '</div>' +
+    '</div>';
+}
+
+/* Foto ampliada ao clicar na galeria */
+let focoLupa = null;
+function abrirLupa(src, titulo){
+  const lupa = document.getElementById('lupa');
+  if (!lupa) return;
+  focoLupa = document.activeElement;
+  document.getElementById('lupa-img').src = src;
+  document.getElementById('lupa-img').alt = titulo || t('fotoFalta');
+  document.getElementById('lupa-tit').textContent = titulo || '';
+  lupa.hidden = false;
+  document.body.classList.add('travado');
+  document.getElementById('lupa-x').focus();
+}
+function fecharLupa(){
+  const lupa = document.getElementById('lupa');
+  if (!lupa || lupa.hidden) return;
+  lupa.hidden = true;
+  document.getElementById('lupa-img').removeAttribute('src');
+  document.body.classList.remove('travado');
+  if (focoLupa) focoLupa.focus();
+}
+function ligarLupa(){
+  const lupa = document.getElementById('lupa');
+  if (!lupa) return;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button.gbox');
+    if (!b) return;
+    const img = b.querySelector('img');
+    if (img) abrirLupa(img.src, b.dataset.titulo);
+  });
+  document.getElementById('lupa-x').addEventListener('click', fecharLupa);
+  lupa.addEventListener('click', e => { if (e.target === lupa) fecharLupa(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharLupa(); });
+}
+
 function montarPagina(){
   faltando.length = 0;
   montarMenu();
-  if (PAG_NICHO) {
+  if (PAG === 'fotos') {
+    montarFotosPagina(); montarContato(); montarRodape();
+  } else if (PAG_NICHO) {
     montarNichoPagina(); montarContato(); montarRodape();
   } else {
     montarCapa(); montarSobre(); montarFaixa(); montarDestaques();
@@ -620,8 +727,8 @@ function trocarIdioma(l){
 function montar(){
   aplicarIdioma(idiomaInicial());
   montarPagina();
-  ligarPlayer(); ligarMetricas();
-  if (!PAG_NICHO) abrirNichoDoLink();
+  ligarPlayer(); ligarLupa(); ligarMetricas();
+  if (!PAG_NICHO && !PAG) abrirNichoDoLink();
   if (faltando.length) console.warn('[portfólio] Estes links não tocam na tag video. Baixe o .mp4 e coloque na pasta midia:', faltando);
 }
 document.addEventListener('DOMContentLoaded', montar);

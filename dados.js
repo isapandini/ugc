@@ -101,6 +101,33 @@ const DADOS = {
     ]}
   ],
 
+  // PÁGINA DE FOTOS DE PRODUTO (fotos.html).
+  // Pra pôr uma foto: salve como midia/fotos/1.jpg, 2.jpg... (vertical 4:5 fica melhor).
+  // Enquanto o arquivo não existe, aparece uma lacuna listrada no lugar.
+  // legenda: produto ou marca (opcional). Pode pôr mais fotos na lista.
+  fotosProduto: {
+    descricao: 'Fotos do seu produto com luz natural, em ambiente real e com cara de quem usa de verdade. Prontas pro site, pro anúncio e pro feed.',
+    tipos: [
+      { icone: 'uso',     titulo: 'Produto em uso',    texto: 'O produto na mão, na rotina e no ambiente da sua cliente. Ela se enxerga ali e entende como usar.' },
+      { icone: 'fundo',   titulo: 'Fundo limpo',       texto: 'O produto sozinho, bem iluminado e com fundo neutro, pra loja online e marketplace.' },
+      { icone: 'detalhe', titulo: 'Detalhe e textura', texto: 'Close na embalagem, na textura e no acabamento. Mostra a qualidade que passa rápido no vídeo.' }
+    ],
+    // O que a marca recebe. Confira se é isso mesmo que você entrega e ajuste à vontade.
+    entrega: [
+      'Fotos editadas, com cor fiel ao produto',
+      'Formatos pro feed, stories e site',
+      'Dá pra fechar junto com os vídeos UGC'
+    ],
+    fotos: [
+      { arquivo: 'midia/fotos/1.jpg', legenda: '' },
+      { arquivo: 'midia/fotos/2.jpg', legenda: '' },
+      { arquivo: 'midia/fotos/3.jpg', legenda: '' },
+      { arquivo: 'midia/fotos/4.jpg', legenda: '' },
+      { arquivo: 'midia/fotos/5.jpg', legenda: '' },
+      { arquivo: 'midia/fotos/6.jpg', legenda: '' }
+    ]
+  },
+
   // Depoimentos REAIS das marcas (nunca invente). texto: a frase | print: imagem opcional (ex.: 'midia/print1.jpg')
   // marca: nome da marca | detalhe: contexto (produto, campanha, resultado)
   elogios: [
@@ -136,6 +163,19 @@ const DADOS = {
       { nome: 'Beauty',    descricao: 'Makeup, skincare, hair and self-care. Texture, application and before-and-after shown up close, naturally.' },
       { nome: 'Health',    descricao: 'Wellness, sports, supplements and nutrition. Clear, responsible content from someone finishing medical school.' },
       { nome: 'Pets',      descricao: 'Treats, toys, grooming and accessories tested with my own pet, with genuine reactions.' }
-    ]
+    ],
+    fotosProduto: {
+      descricao: 'Photos of your product in natural light, in a real setting, looking like someone actually uses it. Ready for your site, your ads and your feed.',
+      tipos: [
+        { titulo: 'Product in use',      texto: 'Your product in hand, in your customer’s routine and space. She sees herself in it and gets how to use it.' },
+        { titulo: 'Clean background',    texto: 'Your product on its own, well lit on a neutral background, for your online store and marketplaces.' },
+        { titulo: 'Detail and texture',  texto: 'Close-ups of the packaging, texture and finish. It shows the quality a video moves past too fast.' }
+      ],
+      entrega: [
+        'Edited photos with true-to-product color',
+        'Sizes for feed, stories and website',
+        'Can be booked together with UGC videos'
+      ]
+    }
   }
 };
